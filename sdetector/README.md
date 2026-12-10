@@ -37,12 +37,24 @@ All combinational logic cost is in the output `y`.
 
 ## Files
 
-| File          | Description              |
-|---------------|--------------------------|
-| `sdetector.v` | RTL implementation       |
+| File              | Description          |
+|-------------------|----------------------|
+| `sdetector.v`     | RTL implementation   |
+| `tb_sdetector.v`  | Simulation testbench |
 
 ## TODO
 
 - [ ] Rewrite in modern SystemVerilog (`always_ff`, `always_comb`, `logic`)
 - [ ] Add SVA assertions capturing the FSM invariants
 - [ ] Formally verify with SymbiYosys (k-induction)
+
+## How to simulate
+
+Using Icarus Verilog:
+
+```bash
+iverilog -o sim sdetector.v tb_sdetector.v
+vvp sim
+```
+
+Expected output: 8 PASS, 0 errors.
